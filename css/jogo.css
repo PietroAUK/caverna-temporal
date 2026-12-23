@@ -240,6 +240,17 @@ select { padding-right: 2px; } select option { background: var(--ardosia); }
 @media (min-width: 1000px) and (min-height: 620px) { :root { --p: 3px; } }
 @media (min-width: 1500px) and (min-height: 900px) { :root { --p: 4px; } .base { grid-template-rows: 224px; } .arena .faixa { height: 54px; } body { font-size: 16px; } .capa .boneco { width: 84px; height: 108px; } .titulo { height: 108px; } }
 
+/* Janelas médias e baixas: ações e mão lado a lado, para sobrar altura para o tabuleiro. */
+@media (min-width: 640px) and (max-width: 999px) and (min-height: 521px) and (max-height: 760px) {
+  .topo { flex-wrap: wrap; gap: 4px 8px; } .topo .evento { order: 9; flex-basis: 100%; font-size: 13px; line-height: 1.25; } .topo .ritmo { margin-left: auto; }
+  .base { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: 168px; } .carta { flex-basis: 84px; }
+  .arena { flex-basis: 38%; padding: 0 3%; } .placa { flex-wrap: wrap; gap: 0 5px; } .painel h2 { font-size: 15px; } .chamada p, .ultimas { font-size: 12px; line-height: 1.25; } .recado { gap: 3px; }
+  .recompensa { flex: 1; font-size: 12px; line-height: 1.1; } .painel .bt { min-height: 32px; padding: 0 6px; }
+}
+@media (min-width: 640px) and (max-width: 799px) and (min-height: 521px) {
+  .jog .dados { font-size: 12px; } .jog .itens { display: none; } .jog .forca { position: absolute; right: 4px; bottom: 9px; } .forca .num { height: 10px; } .jog.morto .forca { display: none; }
+}
+@media (min-width: 1000px) and (min-height: 521px) and (max-height: 619px) { .base { grid-template-rows: 196px; } .painel h2 { font-size: 15px; } .chamada p { line-height: 1.25; } }
 /* Celular deitado e janelas muito baixas. */
 @media (max-height: 520px) and (min-width: 640px) {
   .jogo { gap: 4px; padding: 4px; } .topo .bt, .topo select { min-height: 28px; padding: 0 4px; border-width: 4px; border-image-width: 4px; }
